@@ -1,0 +1,29 @@
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: moodle-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_DATABASE: moodle
+      MARIADB_USER: moodle
+      MARIADB_PASSWORD: moodlepass
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  moodle:
+    build: .
+    container_name: moodle-app
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+    ports:
+      - "8080:80"
+    environment:
+      APACHE_DOCUMENT_ROOT: /srv/moodle/public
+    volumes:
+      - moodledata_data:/srv/moodledata
+
+volumes:
+  mariadb_data:
+  moodledata_data:

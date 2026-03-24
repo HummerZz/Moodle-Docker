@@ -1,0 +1,150 @@
+# Moodle in Docker
+
+This project runs **Moodle** in Docker with **MariaDB** as the database.
+
+## Contents
+
+This setup uses:
+
+- `Dockerfile` to build the Moodle container
+- `docker-compose.yml` to start Moodle + MariaDB
+- Docker volumes to persist the database and Moodle data
+
+---
+
+# Requirements
+
+You need the following installed:
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- Windows, macOS, or Linux
+- Docker Desktop must be **running**
+- Docker must be using **Linux containers**
+
+---
+
+# Project structure
+
+Your project folder should contain:
+
+```text
+Moodle/
+├─ Dockerfile
+├─ docker-compose.yml
+└─ README.md
+How to start the project
+
+Open a terminal / PowerShell in the project folder and run:
+
+docker compose down -v
+docker compose build --no-cache
+docker compose up -d
+
+When the containers are up, open:
+
+http://localhost:8080/install.php
+Moodle installation in the browser
+
+When the installation page opens, use the following settings:
+
+Database settings
+Database type: MariaDB
+Host server: mariadb
+Database name: moodle
+Database user: moodle
+Database password: moodlepass
+Moodle data directory
+
+Use:
+
+/srv/moodledata
+Stop the project
+
+To stop the containers:
+
+docker compose down
+Start it again later
+
+If everything is already built and you just want to start it again:
+
+docker compose up -d
+Rebuild everything from scratch
+
+If something is broken and you want to fully reset everything:
+
+docker compose down -v
+docker compose build --no-cache
+docker compose up -d
+View logs
+
+If something is not working, check the logs with:
+
+docker compose logs
+
+To follow logs live:
+
+docker compose logs -f
+Common problems
+1. Docker is not running
+
+If you get an error about Docker not being available, make sure:
+
+Docker Desktop is started
+Docker Desktop is running Linux containers
+WSL2 is enabled if you are using Windows
+
+You can test Docker with:
+
+docker info
+2. Port 8080 is already in use
+
+If http://localhost:8080 does not work because the port is already used, change this line in docker-compose.yml:
+
+ports:
+  - "8080:80"
+
+Example:
+
+ports:
+  - "8090:80"
+
+Then open:
+
+http://localhost:8090/install.php
+3. Moodle page shows errors
+
+If Moodle does not load correctly, rebuild everything:
+
+docker compose down -v
+docker compose build --no-cache
+docker compose up -d
+
+Then try again.
+
+4. Database connection error
+
+Make sure you entered these values exactly during setup:
+
+host: mariadb
+database: moodle
+user: moodle
+password: moodlepass
+
+Do not use localhost as the database host inside Moodle setup.
+
+Useful commands
+Start containers
+docker compose up -d
+Stop containers
+docker compose down
+Rebuild containers
+docker compose build --no-cache
+Remove everything including volumes
+docker compose down -v
+See running containers
+docker ps
+Notes
+Moodle runs on port 8080
+MariaDB runs inside Docker and is only used by Moodle
+Persistent data is stored in Docker volumes
+If you remove volumes with docker compose down -v, all local Moodle data and database data will be deleted
